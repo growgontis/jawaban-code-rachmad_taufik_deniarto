@@ -1,0 +1,178 @@
+/* Penyesuaian tampilan di atas Bootstrap 5. */
+
+:root {
+    --latar: #e9eeec;
+    --lembar: #ffffff;
+    --utama: #17494d;
+    --utama-gelap: #0f3437;
+    --aksen: #f2b33d;
+    --garis: #cfd9d6;
+    --bahaya: #b42318;
+}
+
+body {
+    background: var(--latar);
+    color: #1d2b2a;
+}
+
+.kepala {
+    background: var(--utama);
+    border-bottom: 4px solid var(--aksen);
+}
+
+.merek {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.tautan-menu {
+    color: #ffffff;
+    padding: 0.6rem 0.75rem;
+    text-decoration: none;
+}
+
+.tautan-menu:hover,
+.tautan-menu:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--aksen);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.lembar {
+    background: var(--lembar);
+    border: 1px solid var(--garis);
+    border-radius: 6px;
+    padding: 1.25rem;
+}
+
+.lembar-form {
+    max-width: 34rem;
+}
+
+.jumlah {
+    color: #56686a;
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-left: 0.25rem;
+    white-space: nowrap;
+}
+
+.btn-utama,
+.btn-utama:hover,
+.btn-utama:focus-visible,
+.btn-utama:active {
+    background: var(--utama) !important;
+    color: #ffffff !important;
+}
+
+.btn-utama:hover {
+    background: var(--utama-gelap) !important;
+}
+
+.btn-hapus {
+    border: 1px solid var(--bahaya);
+    color: var(--bahaya);
+}
+
+.btn-hapus:hover,
+.btn-hapus:focus-visible {
+    background: var(--bahaya);
+    color: #ffffff;
+}
+
+.tabel-data th {
+    border-bottom: 2px solid var(--utama);
+    font-size: 0.875rem;
+}
+
+.tabel-data td {
+    overflow-wrap: anywhere;
+}
+
+.tabel-data .aksi {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.form-hapus {
+    display: inline-block;
+}
+
+.kosong {
+    color: #56686a;
+    padding: 1.5rem 0.5rem;
+}
+
+.stok-habis {
+    background: var(--bahaya);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    padding: 0.15rem 0.5rem;
+}
+
+/* Di layar HP, setiap baris tabel berubah menjadi susunan label dan isi. */
+@media (max-width: 767.98px) {
+    .lembar {
+        padding: 1rem;
+    }
+
+    /* Tinggi 44px agar tombol mudah disentuh jari. */
+    .btn {
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+        min-height: 44px;
+        white-space: nowrap;
+    }
+
+    .tabel-data thead {
+        display: none;
+    }
+
+    .tabel-data,
+    .tabel-data tbody,
+    .tabel-data tr,
+    .tabel-data td {
+        display: block;
+        width: 100%;
+    }
+
+    .tabel-data tr {
+        border-top: 1px solid var(--garis);
+        padding: 0.75rem 0;
+    }
+
+    .tabel-data td {
+        border: 0;
+        padding: 0.2rem 0;
+    }
+
+    .tabel-data td[data-label] {
+        display: grid;
+        gap: 0.5rem;
+        grid-template-columns: 7rem 1fr;
+    }
+
+    .tabel-data td[data-label]::before {
+        color: #56686a;
+        content: attr(data-label);
+    }
+
+    .tabel-data .stok-habis {
+        justify-self: start;
+    }
+
+    .tabel-data .aksi {
+        display: flex;
+        gap: 0.5rem;
+        padding-top: 0.6rem;
+    }
+
+    .tabel-data .aksi .btn {
+        min-width: 5rem;
+    }
+}

@@ -1,0 +1,4 @@
+# Mematikan daftar isi folder dan menutup akses langsung ke file internal.
+Options -Indexes
+# (?i) = huruf besar/kecil dianggap sama, karena Windows tidak membedakannya.
+RedirectMatch 403 (?i)/(config|classes|includes|database|tests)/
